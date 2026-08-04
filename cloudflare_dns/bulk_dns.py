@@ -89,8 +89,11 @@ def edit_record(domain_name, record_type, record_name, old_record_content, new_r
 
     if record_name is None:
         record_name = domain_name
+    else:
+        if "{{zone}}" in record_name:
+            record_name = record_name.replace("{{zone}}", domain_name)
 
-    if record_type in ('TXT', 'CNAME'):
+    if not record_name.endswith(domain_name):
         modified_record_name = "{0}.{1}".format(record_name, domain_name)
     else:
         modified_record_name = record_name
